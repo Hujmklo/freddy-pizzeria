@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новини піцерії · Freddy Fazbear's Pizza</title>
+<meta name="description" content="Новини піцерії Freddy Fazbear’s Pizza: оголошення та нові страви в дусі ретро-гри.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@500;600;700&family=VT323&display=swap">
+<style>
+body{margin:0;background:#121216}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/dc.js"></script>
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Для роботи сайту потрібен JavaScript.</noscript>
+<script>
+DC.mount(document.getElementById("app"), "<div style=\"background: #121216; color: #F5F5F7; font-family: 'Montserrat', sans-serif\">\n<dc-import name=\"Header\" current=\"news\" hint-size=\"100%,84px\"><\/dc-import>\n\n<!-- BEGIN MAIN -->\n<main id=\"main-content\">\n<dc-import name=\"PageHead\" kicker=\"Новини\" heading=\"Новини піцерії\" intro=\"Оголошення, нові страви та дещо, про що адміністрація просить не розпитувати. Усі події вигадані для макета й жартують у дусі ретро-гри.\" hint-size=\"100%,350px\"><\/dc-import>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; box-sizing: border-box\">\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 24px 28px; background: #16161c; border: 2px solid #3a3a46; border-radius: 4px\">\n<button type=\"button\" onClick=\"{{toggleClock}}\" aria-pressed=\"{{clockOn}}\" aria-label=\"Годинник нічної зміни\" style=\"min-width: 220px; min-height: 80px; padding: 0 24px; background: #000000; border: 4px solid #F5F5F7; border-radius: 4px; color: {{clockColor}}; font-family: 'VT323', monospace; font-size: 56px; line-height: 1; letter-spacing: 4px; cursor: pointer\">{{clockTime}}<\/button>\n<div style=\"display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px\">\n<span style=\"font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px\">{{clockTitle}}<\/span>\n<span style=\"font-size: 16px; line-height: 1.6; color: #A8A8B3\">{{clockText}}<\/span>\n<\/div>\n<\/div>\n<\/section>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 48px 40px 32px; box-sizing: border-box\">\n<h2 style=\"margin: 0 0 24px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.2; color: #C88A36\">Останні новини<\/h2>\n<div role=\"group\" aria-label=\"Фільтр новин\" style=\"display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px\">\n<sc-for list=\"{{filters}}\" as=\"f\" hint-placeholder-count=\"4\">\n<button type=\"button\" onClick=\"{{f.pick}}\" aria-pressed=\"{{f.pressed}}\" style=\"min-height: 44px; padding: 0 20px; background: {{f.bg}}; border: 2px solid {{f.border}}; border-radius: 4px; color: #F5F5F7; font-size: 15px; font-weight: 600; cursor: pointer\">{{f.name}}<\/button>\n<\/sc-for>\n<\/div>\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px\">\n<sc-for list=\"{{articles}}\" as=\"a\" hint-placeholder-count=\"6\">\n<article style=\"display: flex; flex-direction: column; gap: 14px; padding: 28px; box-sizing: border-box; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px\">\n<span style=\"padding: 4px 12px; border: 2px solid {{a.color}}; border-radius: 2px; font-size: 13px; font-weight: 600; color: #F5F5F7\">{{a.tag}}<\/span>\n<span style=\"font-family: 'VT323', monospace; font-size: 24px; line-height: 1; color: #A8A8B3\">{{a.date}}<\/span>\n<\/div>\n<h3 style=\"margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 26px; line-height: 1.25; color: #F5F5F7\">{{a.title}}<\/h3>\n<p style=\"margin: 0; font-size: 16px; line-height: 1.7; color: #A8A8B3\">{{a.text}}<\/p>\n<\/article>\n<\/sc-for>\n<\/div>\n<\/section>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 32px 40px 72px; box-sizing: border-box\">\n<h2 style=\"margin: 0 0 12px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.2; color: #C88A36\">Скарги, які ми не видалили<\/h2>\n<p style=\"margin: 0 0 28px; font-size: 15px; line-height: 1.6; color: #A8A8B3; max-width: 720px\">Чорний гумор для атмосфери макета: це вигадані «відгуки» від незадоволених гостей і колишнього персоналу.<\/p>\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px\">\n\n<article style=\"display: flex; flex-direction: column; gap: 14px; padding: 24px; box-sizing: border-box; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<span role=\"img\" aria-label=\"Оцінка 1 з 5\" style=\"font-size: 20px; letter-spacing: 3px; color: #C88A36\">★☆☆☆☆<\/span>\n<p style=\"margin: 0; font-size: 16px; line-height: 1.7; color: #F5F5F7\">Піца гаряча, а от персонал на сцені весь вечір дивиться на мій столик. Спочатку вони стояли далеко, а під кінець вечері помітно ближче. Дякую, більше не прийду без ліхтарика.<\/p>\n<p style=\"margin: 0; margin-top: auto; font-size: 14px; color: #A8A8B3\">Гість із третього столика · вечірня зміна<\/p>\n<\/article>\n\n<article style=\"display: flex; flex-direction: column; gap: 14px; padding: 24px; box-sizing: border-box; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<span role=\"img\" aria-label=\"Оцінка 2 з 5\" style=\"font-size: 20px; letter-spacing: 3px; color: #C88A36\">★★☆☆☆<\/span>\n<p style=\"margin: 0; font-size: 16px; line-height: 1.7; color: #F5F5F7\">Мій попередній нічний охоронець загадково «звільнився» посеред п'ятої ночі. Адміністрація каже, що він поїхав у відпустку, але його ліхтарик досі лежить на столі. Вакансія й досі висить.<\/p>\n<p style=\"margin: 0; margin-top: auto; font-size: 14px; color: #A8A8B3\">Колишній колега охоронця · [дата]<\/p>\n<\/article>\n\n<article style=\"display: flex; flex-direction: column; gap: 14px; padding: 24px; box-sizing: border-box; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<span role=\"img\" aria-label=\"Оцінка 3 з 5\" style=\"font-size: 20px; letter-spacing: 3px; color: #C88A36\">★★★☆☆<\/span>\n<p style=\"margin: 0; font-size: 16px; line-height: 1.7; color: #F5F5F7\">Піца смачна, але ведмідь із мікрофоном відповів на моє зауваження чимось схожим на гарчання. Дві зірки за сервіс, ще одна за сирний борт. Двері до службової кімнати краще замкнути.<\/p>\n<p style=\"margin: 0; margin-top: auto; font-size: 14px; color: #A8A8B3\">Гість дитячого свята · субота<\/p>\n<\/article>\n\n<\/div>\n<\/section>\n\n<!-- END MAIN -->\n<\/main>\n\n<!-- Підвал -->\n<dc-import name=\"Footer\" hint-size=\"100%,420px\"><\/dc-import>\n<\/div>", function (DCLogic) {
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const f = st.f || 'all';
+const clockOn = !!st.clock;
+
+const all = [
+{ tag: 'Нічна зміна', cat: 'night', color: '#7B2CBF', date: '01.12.1993', title: 'Потрібен нічний охоронець', text: 'Працюємо з 00:00 до 06:00, спершу тиждень на пробу. Оплата 120 ₴ за тиждень, ліхтарик видаємо. Двері в залі краще не залишати відчиненими. Попередній охоронець написав заяву, а потім більше не заходив.' },
+{ tag: 'Інциденти', cat: 'incidents', color: '#E63946', date: 'Архів, 1987', title: 'Інцидент 1987 року: адміністрація нічого не пам’ятає', text: 'Старі чутки про 1987 рік не мають стосунку до якості нашої піци. Офіційна версія: непорозуміння з мікрофоном. Усі питання просимо залишати в службовій шафці, ключ від якої загублено.' },
+{ tag: 'Піцерія', cat: 'pizza', color: '#C88A36', date: '03.12.1993', title: 'Новий соус «Червоний аварійний»', text: 'Густий томатний соус із чилі та часником, найкраще пасує до піци «Діабло». Так, він дуже червоний. Ні, це лише томати.' },
+{ tag: 'Інциденти', cat: 'incidents', color: '#E63946', date: '05.12.1993', title: 'Аніматроніки гуляють залом уночі. Це нормально', text: 'Щоб двигуни не заїдали, герої шоу розминаються після закриття. Якщо ви випадково залишилися в залі, не дивіться їм в очі й повільно йдіть до виходу.' },
+{ tag: 'Нічна зміна', cat: 'night', color: '#7B2CBF', date: '07.12.1993', title: 'У підсобці знайшли старий жовтий костюм', text: 'Він пахне пилом і піцою. Власник не з’явився. Просимо костюм не приміряти: замок усередині має неприємну звичку спрацьовувати.' },
+{ tag: 'Піцерія', cat: 'pizza', color: '#C88A36', date: '08.12.1993', title: 'Піца дня: «Золота» з подвійним сиром', text: 'Тільки по вівторках у нічну зміну. Якщо замість офіціанта вас привітає золотий ведмідь, це не акція, а втома. Попросіть склянку води та йдіть додому.' },
+{ tag: 'Інциденти', cat: 'incidents', color: '#E63946', date: '09.12.1993', title: 'Адміністрація спростувала чутки про «укус 83-го»', text: 'Чутки про те, що у 1983 році в нашій піцерії сталося щось страшне, ми категорично спростовуємо. Ніхто нікого не кусав: це була вдала стрибкова вистава на дитячому святі. Якщо ви чули інше, вам, імовірно, наснилося.' },
+{ tag: 'Інциденти', cat: 'incidents', color: '#E63946', date: '10.12.1993', title: 'Золоті костюми: чутки про небезпеку «не підтверджені»', text: 'В мережі пишуть, що колишні працівники старих піцерій, які носили золоті костюми аніматроніків, могли загинути під час роботи в них. Адміністрація відповідає: костюми регулярно оглядають, пружини змащують, а зниклих співробітників просто «переведено в інший філіал». Просимо не питати, в який саме.' },
+{ tag: 'Нічна зміна', cat: 'night', color: '#7B2CBF', date: '11.12.1993', title: 'Нічний телефон знову залишив запис', text: 'У службовому телефоні охоронця знайшли нове повідомлення: «Алло, алло? Якщо ви це чуєте, значить, першу ніч ви пережили». Адміністрація запевняє, що це частина навчання нових співробітників. Запис просимо не видаляти.' },
+{ tag: 'Піцерія', cat: 'pizza', color: '#C88A36', date: '12.12.1993', title: 'Новий десерт: капкейк «Нічна зміна»', text: 'Рожева глазур, вишня всередині. Не залишайте його без нагляду на краю столу: хтось зі сцени вже виявляв до нього підозрілу цікавість.' }
+];
+const defs = [
+{ id: 'all', name: 'Усі' },
+{ id: 'pizza', name: 'Піцерія' },
+{ id: 'night', name: 'Нічна зміна' },
+{ id: 'incidents', name: 'Інциденти' }
+];
+
+return {
+filters: defs.map((d) => ({
+name: d.name,
+pressed: d.id === f,
+bg: d.id === f ? '#7B2CBF' : 'transparent',
+border: d.id === f ? '#7B2CBF' : '#8a8a98',
+pick: () => this.setState({ f: d.id })
+})),
+articles: all.filter((a) => f === 'all' || a.cat === f),
+clockOn,
+clockTime: clockOn ? '06:00' : '05:59',
+clockColor: clockOn ? '#C88A36' : '#E63946',
+clockTitle: clockOn ? 'Ви дожили до ранку. Зміна завершена.' : 'Остання хвилина нічної зміни',
+clockText: clockOn ? 'Аніматроніки повернулися на сцену, двері відчинено, піца вже в печі. Дякуємо, що були з нами цієї ночі.' : 'Натисніть на годинник, щоб дочекатися шостої ранку.',
+toggleClock: () => this.setState({ clock: !clockOn })
+};
+}
+}
+return Component;
+});
+</script>
+</body>
+</html>

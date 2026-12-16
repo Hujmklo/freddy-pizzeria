@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Меню піцерії · Freddy Fazbear's Pizza</title>
+<meta name="description" content="Меню піцерії Freddy Fazbear’s Pizza: піца, закуски, напої та комбо для компанії. Фільтри за смаком допоможуть швидко знайти своє.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@500;600;700&family=VT323&display=swap">
+<style>
+body{margin:0;background:#121216}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+</style>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/dc.js"></script>
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Для роботи сайту потрібен JavaScript.</noscript>
+<script>
+DC.mount(document.getElementById("app"), "<div style=\"background: #121216; color: #F5F5F7; font-family: 'Montserrat', sans-serif\">\n<dc-import name=\"Header\" current=\"menu\" hint-size=\"100%,84px\"><\/dc-import>\n\n<!-- BEGIN MAIN -->\n<main id=\"main-content\">\n<dc-import name=\"PageHead\" kicker=\"Меню\" heading=\"Оберіть, що смакує\" intro=\"Піца, закуски, напої та комбо для компанії. Фільтруйте за смаком, щоб швидше знайти своє.\" hint-size=\"100%,350px\"><\/dc-import>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 48px 40px 72px; box-sizing: border-box\">\n<div role=\"group\" aria-label=\"Категорії меню\" style=\"display: flex; flex-wrap: wrap; gap: 8px 32px; border-bottom: 2px solid #3a3a46\">\n<sc-for list=\"{{cats}}\" as=\"c\" hint-placeholder-count=\"4\">\n<button type=\"button\" onClick=\"{{c.pick}}\" aria-pressed=\"{{c.pressed}}\" style=\"min-height: 52px; padding: 0 4px; background: transparent; border: 0; border-bottom: 4px solid {{c.line}}; margin-bottom: -2px; color: {{c.color}}; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 22px; cursor: pointer\">{{c.name}}<\/button>\n<\/sc-for>\n<\/div>\n\n<div role=\"group\" aria-label=\"Фільтри\" style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 36px\">\n<span style=\"font-size: 15px; font-weight: 600; color: #A8A8B3\">Фільтри:<\/span>\n<sc-for list=\"{{filters}}\" as=\"f\" hint-placeholder-count=\"4\">\n<button type=\"button\" onClick=\"{{f.pick}}\" aria-pressed=\"{{f.pressed}}\" style=\"min-height: 44px; padding: 0 20px; background: {{f.bg}}; border: 2px solid {{f.border}}; border-radius: 4px; color: #F5F5F7; font-size: 15px; font-weight: 600; cursor: pointer\">{{f.name}}<\/button>\n<\/sc-for>\n<\/div>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px\">\n<sc-for list=\"{{items}}\" as=\"it\" hint-placeholder-count=\"8\">\n<article style=\"display: flex; flex-direction: column; gap: 14px; padding: 20px; box-sizing: border-box; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<div style=\"display: flex; align-items: center; justify-content: center; height: 200px; background: #16161c; border-radius: 2px\">\n<div aria-hidden=\"true\" style=\"width: 164px; height: 164px; border-radius: {{it.radius}}; background: {{it.bg}}\"><\/div>\n<\/div>\n<h3 style=\"margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.3; color: #F5F5F7\">{{it.name}}<\/h3>\n<p style=\"margin: 0; font-size: 15px; line-height: 1.5; color: #A8A8B3\">{{it.desc}}<\/p>\n<p style=\"margin: 0; font-size: 13px; line-height: 1.4; color: #A8A8B3\">{{it.weight}}<\/p>\n<div style=\"display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto\">\n<span style=\"font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 28px; color: #C88A36\">{{it.price}}<\/span>\n<button type=\"button\" style=\"min-height: 48px; padding: 0 20px; background: #E63946; color: #121216; border: 0; border-radius: 4px; font-weight: 700; font-size: 19px; cursor: pointer\">До кошика<\/button>\n<\/div>\n<\/article>\n<\/sc-for>\n<\/div>\n\n<sc-if value=\"{{empty}}\" hint-placeholder-val=\"{{false}}\">\n<p style=\"margin: 24px 0 0; padding: 32px; background: #1E1E26; border: 2px dashed #8a8a98; border-radius: 4px; font-size: 18px; line-height: 1.6; color: #F5F5F7\">За цими фільтрами нічого не знайшлося. Зніміть один із фільтрів або оберіть іншу категорію.<\/p>\n<\/sc-if>\n<\/section>\n\n<!-- END MAIN -->\n<\/main>\n\n<!-- Підвал -->\n<dc-import name=\"Footer\" hint-size=\"100%,420px\"><\/dc-import>\n<\/div>", function (DCLogic) {
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const cat = st.cat || 'pizza';
+const tags = st.tags || [];
+
+const base = 'radial-gradient(circle, #e8a93f 0 62%, #c9822b 63% 80%, #a8651f 81% 100%)';
+const spots = [[32, 34], [66, 30], [50, 62], [28, 68], [72, 66]];
+const topped = (c) => spots.map((p) => 'radial-gradient(circle at ' + p[0] + '% ' + p[1] + '%, ' + c + ' 0 8%, transparent 9%)').concat([base]).join(', ');
+const pz = (name, desc, weight, price, tg, c) => ({ name, desc, weight, price: price + ' ₴', tags: tg, bg: topped(c), radius: '50%' });
+const sq = (name, desc, weight, price, tg, c) => ({ name, desc, weight, price: price + ' ₴', tags: tg, bg: c, radius: '18px' });
+
+const data = {
+pizza: [
+pz('Пепероні Фазбер', 'Пепероні, моцарела, томатний соус', '30 см · 560 г', 429, ['meat'], '#b3261e'),
+pz('Чотири сири', 'Моцарела, дор блю, пармезан, чеддер', '30 см · 540 г', 459, ['cheese'], '#fff1c9'),
+pz('Барбекю Нічна зміна', 'Курка, бекон, соус барбекю, моцарела', '30 см · 590 г', 479, ['meat'], '#6b3a1c'),
+pz('Маргарита 1993', 'Томати, моцарела, свіжий базилік', '30 см · 500 г', 369, ['cheese', 'noonion'], '#3f7d3a'),
+pz('Діабло', 'Салямі, халапеньо, чилі, моцарела', '30 см · 550 г', 449, ['meat', 'spicy', 'noonion'], '#d9531e'),
+pz('Грибна', 'Печериці, вершковий соус, моцарела', '30 см · 520 г', 399, ['cheese', 'noonion'], '#d8c3a0'),
+pz('Мексиканська', 'Яловичина, чилі, кукурудза, моцарела', '30 см · 580 г', 469, ['meat', 'spicy'], '#d9531e'),
+pz('Сирна з халапеньо', 'Чеддер, моцарела, халапеньо', '30 см · 530 г', 419, ['cheese', 'spicy', 'noonion'], '#3f7d3a')
+],
+snacks: [
+sq('Картопля фрі', 'Хрустка, з морською сіллю', '150 г', 99, ['noonion'], '#e8b54a'),
+sq('Нагетси', 'Курячі, 6 штук, соус на вибір', '140 г', 139, ['meat', 'noonion'], '#c9822b'),
+sq('Сирні палички', 'Моцарела в хрусткій паніровці', '160 г', 149, ['cheese', 'noonion'], '#e8a93f'),
+sq('Крильця гострі', 'Курячі крильця у соусі чилі', '250 г', 189, ['meat', 'spicy'], '#b3261e'),
+sq('Цибульні кільця', 'У клярі, з соусом ранч', '140 г', 119, [], '#d8c3a0'),
+sq('Часникові багети', 'З маслом і зеленню', '120 г', 109, ['noonion'], '#c9822b')
+],
+drinks: [
+sq('Лимонад «Нічна зміна»', 'Лимон, м’ята, лід', '0,5 л', 79, ['noonion'], '#7B2CBF'),
+sq('Кола', 'Класична, охолоджена', '0,5 л', 59, ['noonion'], '#5a2a1c'),
+sq('Холодний чай', 'Чорний чай із персиком', '0,5 л', 69, ['noonion'], '#c9822b'),
+sq('Чізкейк', 'Класичний, з ягідним соусом', '120 г', 129, ['cheese', 'noonion'], '#fff1c9'),
+sq('Брауні', 'Шоколадне, з горіхами', '100 г', 119, ['noonion'], '#6b3a1c'),
+sq('Морозиво', 'Ванільне, три кульки', '120 г', 89, ['noonion'], '#e8d9b8'),
+sq('Капкейк «Нічна зміна»', 'Рожева глазур, вишня всередині', '90 г', 99, ['noonion'], '#e87fa0')
+],
+combo: [
+sq('Комбо «Гурт»', '2 піци 30 см, картопля фрі, 2 напої', '1,6 кг', 899, ['meat', 'cheese'], '#E63946'),
+sq('Комбо «Нічна вечірка»', '3 піци 30 см, закуски, 4 напої', '2,4 кг', 1290, ['meat', 'cheese', 'spicy'], '#7B2CBF'),
+sq('Комбо «Сімейне»', 'Піца 35 см, нагетси, 2 напої', '1,1 кг', 699, ['meat'], '#C88A36'),
+sq('Комбо «Міні»', 'Піца 25 см, картопля фрі, напій', '0,7 кг', 449, ['cheese', 'noonion'], '#3f7d3a')
+]
+};
+
+const catDefs = [
+{ id: 'pizza', name: 'Піца' },
+{ id: 'snacks', name: 'Закуски та картопля фрі' },
+{ id: 'drinks', name: 'Напої та десерти' },
+{ id: 'combo', name: 'Party-комбо' }
+];
+const filterDefs = [
+{ id: 'meat', name: 'З м’ясом' },
+{ id: 'spicy', name: 'Гостра' },
+{ id: 'cheese', name: 'Сирна' },
+{ id: 'noonion', name: 'Без цибулі' }
+];
+
+const items = (data[cat] || []).filter((it) => tags.every((t) => it.tags.indexOf(t) !== -1));
+
+return {
+cats: catDefs.map((c) => ({
+name: c.name,
+pressed: c.id === cat,
+color: c.id === cat ? '#C88A36' : '#F5F5F7',
+line: c.id === cat ? '#C88A36' : 'transparent',
+pick: () => this.setState({ cat: c.id })
+})),
+filters: filterDefs.map((f) => {
+const on = tags.indexOf(f.id) !== -1;
+return {
+name: f.name,
+pressed: on,
+bg: on ? '#7B2CBF' : 'transparent',
+border: on ? '#7B2CBF' : '#8a8a98',
+pick: () => {
+const cur = (this.state && this.state.tags) || [];
+this.setState({ tags: cur.indexOf(f.id) !== -1 ? cur.filter((x) => x !== f.id) : cur.concat([f.id]) });
+}
+};
+}),
+items,
+empty: items.length === 0
+};
+}
+}
+return Component;
+});
+</script>
+</body>
+</html>

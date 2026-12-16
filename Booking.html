@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бронювання столика · Freddy Fazbear's Pizza</title>
+<meta name="description" content="Бронювання столика у Freddy Fazbear’s Pizza: оберіть дату, час і кількість гостей, ми підтвердимо бронь дзвінком.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@500;600;700&family=VT323&display=swap">
+<style>
+body{margin:0;background:#121216}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+</style>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/dc.js"></script>
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Для роботи сайту потрібен JavaScript.</noscript>
+<script>
+DC.mount(document.getElementById("app"), "<div style=\"background: #121216; color: #F5F5F7; font-family: 'Montserrat', sans-serif\">\n<dc-import name=\"Header\" current=\"\" hint-size=\"100%,84px\"><\/dc-import>\n\n<!-- BEGIN MAIN -->\n<main id=\"main-content\">\n<dc-import name=\"PageHead\" kicker=\"Бронювання\" heading=\"Забронюйте столик у залі\" intro=\"Оберіть дату, час і кількість гостей. Підтвердимо бронь дзвінком протягом 15 хвилин.\" hint-size=\"100%,350px\"><\/dc-import>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 64px 40px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start\">\n\n<div style=\"flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: 28px; box-sizing: border-box; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<div style=\"display: flex; flex-direction: column; gap: 6px; max-width: 320px\">\n<label for=\"b-date\" style=\"font-size: 15px; font-weight: 600\">Дата<\/label>\n<input id=\"b-date\" type=\"date\" onChange=\"{{setDate}}\" style=\"width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; background: #121216; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 16px\">\n<\/div>\n\n<div role=\"group\" aria-label=\"Час\" style=\"display: flex; flex-direction: column; gap: 10px\">\n<span style=\"font-size: 15px; font-weight: 600\">Час<\/span>\n<div style=\"display: flex; flex-wrap: wrap; gap: 10px\">\n<sc-for list=\"{{times}}\" as=\"t\" hint-placeholder-count=\"6\">\n<button type=\"button\" onClick=\"{{t.pick}}\" aria-pressed=\"{{t.pressed}}\" style=\"min-height: 48px; min-width: 84px; padding: 0 18px; background: {{t.bg}}; border: 2px solid {{t.border}}; border-radius: 4px; color: #F5F5F7; font-size: 16px; font-weight: 600; cursor: pointer\">{{t.label}}<\/button>\n<\/sc-for>\n<\/div>\n<\/div>\n\n<div role=\"group\" aria-label=\"Кількість гостей\" style=\"display: flex; flex-direction: column; gap: 10px\">\n<span style=\"font-size: 15px; font-weight: 600\">Кількість гостей<\/span>\n<div style=\"display: flex; align-items: center; gap: 12px\">\n<button type=\"button\" onClick=\"{{less}}\" aria-label=\"Менше гостей\" style=\"width: 48px; height: 48px; background: transparent; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 24px; cursor: pointer\">−<\/button>\n<span style=\"min-width: 48px; text-align: center; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 28px\">{{guests}}<\/span>\n<button type=\"button\" onClick=\"{{more}}\" aria-label=\"Більше гостей\" style=\"width: 48px; height: 48px; background: transparent; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 24px; cursor: pointer\">+<\/button>\n<\/div>\n<\/div>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px\">\n<div style=\"display: flex; flex-direction: column; gap: 6px\">\n<label for=\"b-name\" style=\"font-size: 15px; font-weight: 600\">Ім'я<\/label>\n<input id=\"b-name\" type=\"text\" placeholder=\"Ваше ім'я\" style=\"width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; background: #121216; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 16px\">\n<\/div>\n<div style=\"display: flex; flex-direction: column; gap: 6px\">\n<label for=\"b-phone\" style=\"font-size: 15px; font-weight: 600\">Телефон<\/label>\n<input id=\"b-phone\" type=\"tel\" placeholder=\"+380\" style=\"width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; background: #121216; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 16px\">\n<\/div>\n<\/div>\n\n<div style=\"display: flex; flex-direction: column; gap: 6px\">\n<label for=\"b-note\" style=\"font-size: 15px; font-weight: 600\">Коментар<\/label>\n<textarea id=\"b-note\" placeholder=\"Наприклад: потрібен дитячий стільчик\" style=\"width: 100%; box-sizing: border-box; min-height: 100px; padding: 12px 14px; background: #121216; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 16px; resize: vertical\"><\/textarea>\n<\/div>\n<\/div>\n\n<aside style=\"flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 28px; box-sizing: border-box; background: #16161c; border: 2px solid #C88A36; border-radius: 4px\">\n<h2 style=\"margin: 0; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 28px; color: #C88A36\">Ваша бронь<\/h2>\n<div style=\"display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid #3a3a46; font-size: 16px\">\n<span style=\"color: #A8A8B3\">Дата<\/span>\n<span style=\"font-weight: 600\">{{dateText}}<\/span>\n<\/div>\n<div style=\"display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid #3a3a46; font-size: 16px\">\n<span style=\"color: #A8A8B3\">Час<\/span>\n<span style=\"font-weight: 600\">{{time}}<\/span>\n<\/div>\n<div style=\"display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid #3a3a46; font-size: 16px\">\n<span style=\"color: #A8A8B3\">Гостей<\/span>\n<span style=\"font-weight: 600\">{{guests}}<\/span>\n<\/div>\n<button type=\"button\" style=\"min-height: 52px; padding: 0 28px; background: #E63946; color: #121216; border: 0; border-radius: 4px; font-weight: 700; font-size: 19px; cursor: pointer\">Забронювати столик<\/button>\n<p style=\"margin: 0; font-size: 14px; line-height: 1.6; color: #A8A8B3\">Для компаній понад 8 осіб або свят дивіться <a href=\"Parties.html\" style=\"color: #C88A36; text-decoration: underline\">пакети свят<\/a>.<\/p>\n<\/aside>\n\n<\/section>\n\n<!-- END MAIN -->\n<\/main>\n\n<!-- Підвал -->\n<dc-import name=\"Footer\" hint-size=\"100%,420px\"><\/dc-import>\n<\/div>", function (DCLogic) {
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const time = st.time || '20:00';
+const guests = st.guests || 4;
+const date = st.date || '';
+const times = ['12:00', '14:00', '16:00', '18:00', '20:00', '22:00'].map((t) => ({
+label: t,
+pressed: t === time,
+bg: t === time ? '#7B2CBF' : 'transparent',
+border: t === time ? '#7B2CBF' : '#8a8a98',
+pick: () => this.setState({ time: t })
+}));
+let dateText = 'не обрано';
+if (date) {
+const p = date.split('-');
+dateText = p[2] + '.' + p[1] + '.' + p[0];
+}
+return {
+times,
+time,
+guests,
+dateText,
+less: () => this.setState({ guests: Math.max(1, guests - 1) }),
+more: () => this.setState({ guests: Math.min(20, guests + 1) }),
+setDate: (e) => this.setState({ date: e.target.value })
+};
+}
+}
+return Component;
+});
+</script>
+</body>
+</html>

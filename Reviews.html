@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відгуки клієнтів · Freddy Fazbear's Pizza</title>
+<meta name="description" content="Відгуки гостей про піцу, доставку та сервіс піцерії Freddy Fazbear’s Pizza. Залиште свій відгук.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@500;600;700&family=VT323&display=swap">
+<style>
+body{margin:0;background:#121216}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+</style>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/dc.js"></script>
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Для роботи сайту потрібен JavaScript.</noscript>
+<script>
+DC.mount(document.getElementById("app"), "<div style=\"background: #121216; color: #F5F5F7; font-family: 'Montserrat', sans-serif\">\n<dc-import name=\"Header\" current=\"reviews\" hint-size=\"100%,84px\"><\/dc-import>\n\n<!-- BEGIN MAIN -->\n<main id=\"main-content\">\n<dc-import name=\"PageHead\" kicker=\"Відгуки\" heading=\"Що кажуть гості\" intro=\"Тут будуть відгуки про піцу, доставку та сервіс. Залиште свій, і ми обов'язково прочитаємо.\" hint-size=\"100%,350px\"><\/dc-import>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 48px 40px 0; box-sizing: border-box\">\n<p style=\"margin: 0; padding: 16px 20px; background: #16161c; border: 2px dashed #8a8a98; border-radius: 4px; font-size: 15px; line-height: 1.6; color: #A8A8B3\">Усі відгуки на цій сторінці вигадані для навчального макета й жартують у дусі ретро-гри. У кожному сховано пасхалку, спробуйте знайти всі шість.<\/p>\n<\/section>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 32px 40px 32px; box-sizing: border-box\">\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 24px 28px; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<span style=\"font-family: 'VT323', monospace; font-size: 72px; line-height: 1; color: #C88A36\">4,3<\/span>\n<div style=\"display: flex; flex-direction: column; gap: 4px\">\n<span style=\"font-size: 22px; letter-spacing: 3px; color: #C88A36\" role=\"img\" aria-label=\"Середня оцінка з 5 зірок\">★★★★★<\/span>\n<span style=\"font-size: 15px; color: #A8A8B3\">Середня оцінка за 6 вигаданих відгуків<\/span>\n<\/div>\n<\/div>\n<\/section>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 16px 40px 32px; box-sizing: border-box\">\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px\">\n<sc-for list=\"{{reviews}}\" as=\"r\" hint-placeholder-count=\"6\">\n<article style=\"display: flex; flex-direction: column; gap: 14px; padding: 24px; box-sizing: border-box; background: #1E1E26; border: 2px solid #3a3a46; border-radius: 4px\">\n<span role=\"img\" aria-label=\"{{r.label}}\" style=\"font-size: 20px; letter-spacing: 3px; color: #C88A36\">{{r.stars}}<\/span>\n<p style=\"margin: 0; font-size: 16px; line-height: 1.7; color: #F5F5F7\">{{r.text}}<\/p>\n<p style=\"margin: 0; margin-top: auto; font-size: 14px; color: #A8A8B3\">{{r.author}}<\/p>\n<\/article>\n<\/sc-for>\n<\/div>\n<\/section>\n\n<section style=\"max-width: 1280px; margin: 0 auto; padding: 32px 40px 72px; box-sizing: border-box\">\n<div style=\"display: flex; flex-direction: column; gap: 18px; max-width: 640px; padding: 28px; box-sizing: border-box; background: #1E1E26; border: 2px solid #C88A36; border-radius: 4px\">\n<h2 style=\"margin: 0; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 30px; color: #C88A36\">Залишити відгук<\/h2>\n<div style=\"display: flex; flex-direction: column; gap: 6px\">\n<label for=\"r-name\" style=\"font-size: 15px; font-weight: 600\">Ім'я<\/label>\n<input id=\"r-name\" type=\"text\" placeholder=\"Ваше ім'я\" style=\"width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; background: #121216; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 16px\">\n<\/div>\n<div style=\"display: flex; flex-direction: column; gap: 6px\">\n<label for=\"r-rate\" style=\"font-size: 15px; font-weight: 600\">Оцінка<\/label>\n<select id=\"r-rate\" style=\"width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; background: #121216; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 16px\">\n<option>5 з 5<\/option>\n<option>4 з 5<\/option>\n<option>3 з 5<\/option>\n<option>2 з 5<\/option>\n<option>1 з 5<\/option>\n<\/select>\n<\/div>\n<div style=\"display: flex; flex-direction: column; gap: 6px\">\n<label for=\"r-text\" style=\"font-size: 15px; font-weight: 600\">Ваш відгук<\/label>\n<textarea id=\"r-text\" placeholder=\"Розкажіть, що сподобалось\" style=\"width: 100%; box-sizing: border-box; min-height: 120px; padding: 12px 14px; background: #121216; border: 2px solid #8a8a98; border-radius: 4px; color: #F5F5F7; font-size: 16px; resize: vertical\"><\/textarea>\n<\/div>\n<button type=\"button\" style=\"align-self: flex-start; min-height: 52px; padding: 0 28px; background: #E63946; color: #121216; border: 0; border-radius: 4px; font-weight: 700; font-size: 19px; cursor: pointer\">Надіслати відгук<\/button>\n<\/div>\n<\/section>\n\n<!-- END MAIN -->\n<\/main>\n\n<!-- Підвал -->\n<dc-import name=\"Footer\" hint-size=\"100%,420px\"><\/dc-import>\n<\/div>", function (DCLogic) {
+class Component extends DCLogic {
+renderVals() {
+const data = [
+{ n: 5, author: 'Гість зі столика №1 · 12.10.1993', text: 'Нарешті піцерія, де піца така, як у дитинстві! Сирний борт просто бомба, а шахова підлога повернула мене в 90-ті. Єдине: з одного з аніматроніків на сцені мені, здається, підморгнули. Мабуть, так задумано.' },
+{ n: 5, author: 'Мама іменинника · 24.10.1993', text: 'Святкували день народження сина в пакеті «Класичне». Діти в захваті, ведучий молодець, піца гаряча. За годину до кінця світло на хвилину вимкнулося, і всі завмерли, дивлячись на сцену. Адміністрація сказала, що так і треба. Дякуємо!' },
+{ n: 4, author: 'Нічний замовник · 02.11.1993', text: 'Замовляв піцу о третій ночі за промокодом NIGHTSHIFT. Кур’єр приїхав за 35 хвилин, усе гаряче. Мінус зірка: по телефону мене привітав чийсь записаний голос і заспокоїв, що все гаразд. Я не питав, але було приємно.' },
+{ n: 5, author: 'Постійний гість · 15.11.1993', text: 'Беру «Пепероні Фазбер» щоп’ятниці, і щоразу ідеально. Лише одне дивує: у залі завжди рівно п’ять столиків, а в коридорі сім дверей, хоча на плані їх шість. Піца від цього гірше не стає.' },
+{ n: 3, author: 'Любитель тиші · 28.11.1993', text: 'Піца смачна, але вночі в залі надто тихо: лише щось гуде у вентиляції й хтось стукає в службові двері. Пояснили, що це звичайна нічна зміна. Дякую, піду доїдати вдома, там спокійніше.' },
+{ n: 4, author: 'Колекціонер ретро · 06.12.1993', text: 'Шахова підлога, завіса, плакати із зірками на стінах повернули мене в дитинство. Попросив вимкнути світло на хвилину для атмосфери, чемно відмовили й порадили не ходити в коридор після півночі. Рекомендую «Золоту» піцу по вівторках.' }
+];
+return {
+reviews: data.map((d) => ({
+stars: '★★★★★'.slice(0, d.n) + '☆☆☆☆☆'.slice(0, 5 - d.n),
+label: 'Оцінка ' + d.n + ' з 5',
+text: d.text,
+author: d.author
+}))
+};
+}
+}
+return Component;
+});
+</script>
+</body>
+</html>
